@@ -2736,6 +2736,107 @@ setup();f.addEventListener('input',render);f.addEventListener('change',render);d
     `;
     doc.head.append(style);
   }
+  // ---------------------------------------------------------------------------
+  // Per-service dates: lets one quotation cover services that run on different
+  // days (e.g. Photography 9/11/12 Dec but Social Media only on 12 Dec) without
+  // adding a second section. Terms, payment terms and the package total stay
+  // shared; each service shows its own dates and (in itemised mode) its own price.
+  // ---------------------------------------------------------------------------
+  function installServiceDates(frame,kind){
+    const doc=frame.contentDocument,win=frame.contentWindow,form=doc.querySelector('form');
+    const defs={
+      events:[['photo','Photography','photoEnabled',/^photography/i],['cinema','Cinematography','cinemaEnabled',/^cinematography/i],['social','Social media coverage','socialEnabled',/^social media/i],['live','Live stream','liveScreenEnabled',/^live/i]],
+      commercial:[['photo','Photography','photoEnabled',/^photography/i],['cinema','Cinematography','cineEnabled',/^cinematography/i]],
+      construction:[['photo','Photography','sitePhotoEnabled',null],['cinema','Cinematography','siteCineEnabled',null],['interview','Interviews','siteInterviewEnabled',null]]
+    }[kind];
+    if(!defs||!form)return;
+    const services=defs.map(([key,label,on,rx])=>{const master=form.elements[on];return master&&master.type==='checkbox'?{key,label,master,rx}:null;}).filter(Boolean);
+    if(!services.length)return;
+    const ISO=/^\d{4}-\d{2}-\d{2}$/;
+    const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    const mainDates=()=>(win.quotationDateController?.get?.()||[]).filter(d=>ISO.test(d));
+    const style=doc.createElement('style');style.id='svc-dates-style';
+    style.textContent=`
+      .svc-dates{margin:6px 0 12px;padding:10px 12px;border:1px dashed #ff8840;border-radius:4px;background:#fff8f2}
+      .svc-dates .checkline{margin:0!important;font-weight:700}
+      .svc-dates-body{margin-top:8px}.svc-dates-body[hidden]{display:none}
+      .svc-dates-body .helper{font-size:11px;color:#6e6761;margin:0 0 8px;line-height:1.5}
+      .svc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+      .svc-chip{border:1px solid #d7d0c8;background:#fff;color:#201c19;padding:5px 10px;border-radius:999px;font:600 11px Arial,sans-serif;cursor:pointer}
+      .svc-chip[aria-pressed=true]{background:#ff8840;border-color:#ff8840;color:#1d1713}
+      .svc-add-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+      .svc-add-row input[type=date]{flex:1;min-width:130px;margin:0!important;padding:7px 9px!important}
+      .svc-add-row button{background:#ff8840;color:#1d1713;border:0;padding:8px 12px;border-radius:3px;font-weight:700;cursor:pointer;font-size:12px;white-space:nowrap}
+      .svc-hint{font-size:11px;color:#a64b18;margin:8px 0 0;line-height:1.5}
+      p[data-svc-dates]{margin:6px 0 12px;font-size:11px;font-weight:700;color:#b4521d}
+      [data-svc-date-tag]{font-weight:400;color:#b4521d}
+      .svc-schedule td:last-child,.svc-schedule th:last-child{width:62%}
+    `;
+    doc.head.append(style);
+    function read(s){return (s.hidden.value||'').split(',').filter(d=>ISO.test(d));}
+    function write(s,list){s.hidden.value=[...new Set(list)].sort().join(',');s.hidden.dispatchEvent(new win.Event('input',{bubbles:true}));}
+    services.forEach(s=>{
+      const anchor=s.master.closest('.section-heading')||s.master.closest('label');
+      const box=doc.createElement('div');box.className='svc-dates';box.dataset.svc=s.key;
+      box.innerHTML=`<label class="checkline"><input type="checkbox" name="svcDatesOn_${s.key}"> ${esc(s.label)} runs on specific date(s) only</label><div class="svc-dates-body" hidden><p class="helper">Tap the event dates this service covers, or add other dates. The quotation will show these dates next to ${esc(s.label)} and in the service schedule.</p><div class="svc-chips"></div><div class="svc-add-row"><input type="date" aria-label="${esc(s.label)} date"><button type="button" data-add>+ Add Date</button></div><input type="hidden" name="svcDates_${s.key}"><p class="svc-hint" hidden>Tip: set Pricing mode to “Itemised Service Prices” to show a separate price for this service.</p></div>`;
+      anchor.after(box);
+      s.box=box;s.on=box.querySelector('input[type=checkbox]');s.body=box.querySelector('.svc-dates-body');s.chips=box.querySelector('.svc-chips');s.hidden=box.querySelector('input[type=hidden]');s.picker=box.querySelector('input[type=date]');s.hint=box.querySelector('.svc-hint');
+      box.querySelector('[data-add]').addEventListener('click',()=>{if(ISO.test(s.picker.value))write(s,[...read(s),s.picker.value]);s.picker.value='';});
+      s.chips.addEventListener('click',e=>{const chip=e.target.closest('[data-d]');if(!chip)return;const d=chip.dataset.d,cur=read(s);write(s,cur.includes(d)?cur.filter(x=>x!==d):[...cur,d]);});
+    });
+    function paintControls(){
+      const mode=form.elements.servicePricingMode?.value;
+      services.forEach(s=>{
+        s.box.hidden=!s.master.checked;
+        s.body.hidden=!s.on.checked;
+        s.hint.hidden=!(s.on.checked&&mode&&mode!=='itemised');
+        const sel=read(s),all=[...new Set([...mainDates(),...sel])].sort();
+        const sig=all.join(',')+'|'+sel.join(',');
+        if(s.chips.dataset.sig===sig)return;s.chips.dataset.sig=sig;
+        s.chips.innerHTML=all.length?all.map(d=>`<button type="button" class="svc-chip" data-d="${d}" aria-pressed="${sel.includes(d)}">${esc(fmt(d))}</button>`).join(''):'<span style="font-size:11px;color:#6e6761">Add the event dates above (or pick a date below).</span>';
+      });
+    }
+    function describe(s){
+      const sel=read(s);if(!s.on.checked||!sel.length)return null;
+      const main=mainDates(),text=sel.map(fmt).join(' · ');
+      return {text,only:sel.length===1&&main.length>1?text+' only':text};
+    }
+    const previous=win.moduleEnhance;
+    function enhance(){
+      previous?.();paintControls();
+      const preview=doc.querySelector('#quotationPreview,#preview');if(!preview)return;
+      preview.querySelectorAll('[data-svc-dates],[data-svc-schedule],[data-svc-date-tag]').forEach(n=>n.remove());
+      const active=services.filter(s=>s.master.checked),info=new Map(active.map(s=>[s,describe(s)]));
+      if(![...info.values()].some(Boolean))return;
+      const fallbackDates=mainDates().map(fmt).join(' · ');
+      const shown=s=>info.get(s)||(fallbackDates?{only:fallbackDates}:null);
+      // 1) Date line under each service's own scope section.
+      preview.querySelectorAll('.q-section').forEach(section=>{
+        const h2=section.querySelector('h2');if(!h2)return;
+        const s=active.find(x=>x.rx&&x.rx.test(h2.textContent.trim()));const d=s&&shown(s);if(!d)return;
+        const p=doc.createElement('p');p.dataset.svcDates='1';p.textContent='Service date(s): '+d.only;h2.after(p);
+      });
+      // 2) Date tag on each service's own line in the package price.
+      preview.querySelectorAll('.price-summary p').forEach(p=>{
+        const s=active.find(x=>x.rx&&x.rx.test(p.textContent.trim()));const d=s&&shown(s);if(!d)return;
+        const t=p.firstChild;if(!t||t.nodeType!==3)return;const i=t.data.indexOf(':');if(i<0)return;
+        const tag=doc.createElement('span');tag.dataset.svcDateTag='1';tag.textContent=' ('+d.only+')';p.insertBefore(tag,t.splitText(i));
+      });
+      // 3) One schedule table: which service runs when.
+      const main=mainDates(),mainText=main.length?main.map(fmt).join(' · '):(form.elements[{events:'eventDate',commercial:'projectDate',construction:'date'}[kind]]?.value||'To be confirmed');
+      const section=doc.createElement('section');section.className='q-section';section.dataset.svcSchedule='1';
+      const rows=active.map(s=>{const d=info.get(s);return `<tr><td>${esc(s.label)}</td><td>${d?esc(d.only):esc('All event dates — '+mainText)}</td></tr>`;}).join('');
+      const sample=preview.querySelector('table');
+      section.innerHTML=`<h2>Service schedule</h2><table class="${esc(sample?.className||'')} svc-schedule"><thead><tr><th>Service</th><th>Date(s)</th></tr></thead><tbody>${rows}</tbody></table>`;
+      const anchor=[...preview.querySelectorAll('.q-section')].find(s=>/^(Package price|Prices & Package|Custom packages|Extras|Transportation|Terms|Master terms|Payment terms)/i.test(s.querySelector('h2')?.textContent||''))||preview.querySelector('footer,.footer');
+      if(anchor)anchor.before(section);else preview.append(section);
+    }
+    win.moduleEnhance=enhance;
+    form.addEventListener('input',enhance);form.addEventListener('change',enhance);
+    enhance();
+  }
+
   async function initialize(frame) {
     const doc=frame.contentDocument;
     if(!doc?.querySelector('form')||doc.readyState!=='complete')return;
@@ -2758,6 +2859,7 @@ setup();f.addEventListener('input',render);f.addEventListener('change',render);d
     installCancellationPolicy(frame);
     if(kind==='construction')await installConstructionInterviews(frame);
     installExtraPricePresentation(frame);
+    installServiceDates(frame,kind);
     const key=frame.closest('.app-pane').dataset.pane;
     if(saved.frames[key])restore(frame,saved.frames[key]);
     frame.dataset.upgradeReady='1';
