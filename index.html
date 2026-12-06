@@ -2823,6 +2823,13 @@ setup();f.addEventListener('input',render);f.addEventListener('change',render);d
         const t=p.firstChild;if(!t||t.nodeType!==3)return;const i=t.data.indexOf(':');if(i<0)return;
         const tag=doc.createElement('span');tag.dataset.svcDateTag='1';tag.textContent=' ('+d.only+')';p.insertBefore(tag,t.splitText(i));
       });
+      // 2b) Same tag for table-style price lists (Commercial / Construction).
+      preview.querySelectorAll('#standard-package-summary tbody tr,.q-section table tbody tr').forEach(tr=>{
+        if(!tr.closest('.q-section')||!/price|package/i.test(tr.closest('.q-section').querySelector('h2')?.textContent||''))return;
+        const td=tr.cells[0];if(!td||td.querySelector('[data-svc-date-tag]'))return;const txt=td.textContent.trim();
+        const s=active.find(x=>x.rx?x.rx.test(txt):txt.toLowerCase().startsWith(x.label.toLowerCase()));const d=s&&shown(s);if(!d)return;
+        const tag=doc.createElement('span');tag.dataset.svcDateTag='1';tag.textContent=' ('+d.only+')';td.append(tag);
+      });
       // 3) One schedule table: which service runs when.
       const main=mainDates(),mainText=main.length?main.map(fmt).join(' · '):(form.elements[{events:'eventDate',commercial:'projectDate',construction:'date'}[kind]]?.value||'To be confirmed');
       const section=doc.createElement('section');section.className='q-section';section.dataset.svcSchedule='1';
