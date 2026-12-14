@@ -37,7 +37,7 @@
   <header class="topbar" style="height:54px;background:#fbf9f6;color:#201c19;border-bottom:1px solid #e9e1d9">
     <label for="builderType" style="font-size:13px;font-weight:600">Quotation type</label>
     <select id="builderType" style="max-width:100%;padding:8px 12px;border:1px solid #d7d0c8;background:white;border-radius:3px;font-size:13px">
-      <option value="events">Events</option><option value="interviews">Interviews &amp; Podcasts</option><option value="commercial">Commercial &amp; Documentaries</option><option value="construction">Construction &amp; Time-Lapse</option>
+      <option value="events">Events</option><option value="interviews">Interviews &amp; Podcasts</option><option value="commercial">Commercial &amp; Documentaries</option><option value="construction">Construction &amp; Time-Lapse</option><option value="editing">Editing Only</option>
     </select>
   </header>
 
@@ -46,6 +46,7 @@
       <div class="app-pane" data-pane="interviews"></div>
       <div class="app-pane" data-pane="commercial"></div>
       <div class="app-pane" data-pane="construction"></div>
+      <div class="app-pane" data-pane="editing"></div>
   </main>
 
   <!-- ==================================================================== -->
@@ -1098,6 +1099,99 @@ const cleanPackagePrices=render;render=()=>{cleanPackagePrices();const sec=[...d
 
 <\/script>
 </script>
+  <script type="text/plain" id="src-editing"><!doctype html><html lang="en" data-builder="editing"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editing Only Quotation</title><style>
+:root{--o:#ff8840;--i:#201c19;--m:#6e6761;--p:#fffdf9;--l:#e9e1d9}*{box-sizing:border-box}body{margin:0;background:#efeae4;color:var(--i);font:13px Arial}header{height:70px;padding:0 5vw;background:#171411;color:#fff;display:flex;align-items:center;justify-content:space-between}button{background:var(--o);border:0;padding:11px 18px;font-weight:bold;cursor:pointer}main{display:grid;grid-template-columns:390px 1fr;min-height:calc(100vh - 70px)}aside{padding:30px 36px;background:#fbf9f6;border-right:1px solid var(--l);overflow:auto}.intro{padding-bottom:22px;border-bottom:6px solid var(--o)}section{padding:22px 0;border-bottom:1px solid var(--l)}h2{font-size:15px;color:var(--o);text-transform:uppercase;margin:0 0 15px}label{display:block;font-size:12px;font-weight:bold;margin:12px 0}input,select,textarea{width:100%;display:block;margin-top:5px;padding:9px;border:1px solid #d7d0c8;border-radius:3px;background:#fff;font:13px Arial}.check{display:flex;gap:8px;align-items:center;font-weight:normal}.check input{width:auto;margin:0}.option{border:1px solid var(--l);padding:12px;margin:10px 0;background:#fff;border-radius:4px}.row-actions{display:flex;gap:8px}.row-actions button{background:none;border:1px solid #d7d0c8;color:#a64b18;padding:6px 10px;border-radius:3px;font-size:11px}.wide{display:block;width:100%;border-radius:3px;margin:10px 0}[hidden]{display:none!important}.toolbar{max-width:794px;margin:30px auto 10px;color:var(--m);font-size:12px;display:flex;justify-content:space-between}.quotation{max-width:794px;min-height:1123px;margin:auto;padding:58px 62px;background:var(--p);box-shadow:0 8px 35px #473b311a}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:7px solid var(--o);padding-bottom:22px}.top img{width:150px;height:auto}.top h1{font-size:38px;margin:0;text-align:right}.top p{text-align:right;color:var(--o);font-weight:bold}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0;color:var(--m);font-size:11px}.meta b{color:var(--i);margin-right:5px}.q-section{margin:25px 0}.q-section h2{font-size:15px}.table{width:100%;border-collapse:collapse;font-size:10.5px}.table th{background:#211c18;color:#fff;text-align:left;padding:8px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.table td{padding:8px;border-bottom:1px solid var(--l);vertical-align:top;line-height:1.45}.table td:first-child{font-weight:bold}.table tr{break-inside:avoid}.summary{background:#f7efe8;border:2px solid var(--o);padding:13px;font-size:12px;line-height:1.7;print-color-adjust:exact;-webkit-print-color-adjust:exact}.summary .grand{display:block;font-size:15px;font-weight:bold}.summary small{display:block;color:var(--m)}.notes{background:#faf7f3;padding:12px;font-size:11px;line-height:1.5;white-space:pre-wrap}.terms{font-size:10px;line-height:1.6;padding-left:17px}.footer{border-top:1px solid var(--l);padding-top:12px;margin-top:30px;color:var(--m);font-size:9px}@media(max-width:850px){main{grid-template-columns:1fr}aside{border:0}.quotation{padding:35px 24px}}@media print{header,aside,.toolbar{display:none}main{display:block}.quotation{box-shadow:none;max-width:none;padding:15mm 16mm}}
+</style></head><body><header><strong>Silent Shutter Studios</strong><button id="print" type="button">Export PDF</button></header><main><aside class="controls"><div class="intro"><small>QUOTATION BUILDER</small><h1>Editing Only</h1><p>Post-production for footage the client already has.</p></div><form id="f">
+<section><h2>Project details</h2><label>Client / company<input name="client"></label><label>Project name<input name="projectName"></label><label>Quotation date<input name="date" type="date"></label></section>
+<section><h2>Source material (from client)</h2><label>Footage description<textarea name="footage" rows="3" placeholder="e.g. 2-day conference, 3 cameras + separate audio"></textarea></label><label>Footage size / duration<input name="footageSize" placeholder="e.g. 4 hours / 300 GB"></label><label>Delivered to us by<select name="footageVia"><option>Google Drive</option><option>Hard drive</option><option>WeTransfer</option><option>To be agreed</option></select></label><label>Footage handover date<input name="footageDate" type="date"></label></section>
+<section><h2>Editing scope</h2><div id="scope"></div><label>Editing style / references<textarea name="styleNotes" rows="3" placeholder="References, mood, brand guidelines"></textarea></label></section>
+<section><h2>Films &amp; delivery</h2><div id="films"></div><button type="button" class="wide" id="addFilm">+ Add another film</button></section>
+<section><h2>Pricing</h2><label class="check"><input type="checkbox" name="uiShowPackagePrice" checked> Show price in quotation</label><label>Pricing mode<select name="priceMode"><option value="package">One package price</option><option value="film">Price per film</option><option value="custom">Custom packages</option></select></label><div id="packagePriceBox"><label>Editing price before VAT (EGP)<input name="packagePrice" type="number" min="0" step="0.01"></label></div><label class="check" id="vatBox"><input type="checkbox" name="vat"> Include VAT (14%)</label><div id="customBox"><div id="editingPackages"></div><label>Custom packages general notes<textarea name="packageNotes" rows="3"></textarea></label></div></section>
+<section><h2>Extras &amp; add-ons (optional)</h2><label class="check"><input type="checkbox" name="extrasOn"> Show extras</label><div id="extrasBox"><div id="extras"></div><button type="button" class="wide" id="addExtra">+ Add another extra</button></div></section>
+<section><h2>Payment terms</h2><label class="check"><input type="checkbox" name="uiShowPaymentTerms" checked> Show payment terms</label><label>Payment terms (one per line)<textarea name="paymentText" rows="4">50% Advance Payment: Required before editing starts.
+50% Second Payment: Due upon final delivery of all edited materials.</textarea></label></section>
+<section><h2>Terms &amp; conditions</h2><label class="check"><input type="checkbox" name="termsOn" checked> Show terms &amp; conditions</label><label>Terms (one per line)<textarea name="termsText" rows="10">Start Date: Editing starts after the advance payment is received and all source footage, audio, logos and references are handed over. Delivery timeframes are counted from that date.
+Source Material: The client provides the footage and owns, or has permission to use, everything in it. Picture and sound quality depend on the source material supplied.
+Revisions: Each film includes the number of revision rounds listed above. Extra rounds, or changes to an approved structure, are charged separately.
+Feedback: Consolidated feedback is sent in one batch per round. Late feedback moves the delivery date accordingly.
+Music & Assets: Premium licensed music, stock footage and fonts are charged separately unless listed in the scope.
+Storage: Final files remain on Google Drive for 1 month. Source footage and project files may be deleted 1 month after final delivery, so the client should keep their own copy.
+VAT Notice: All prices quoted are subject to 14% VAT in the event of formal tax invoice issuance.</textarea></label><label>Extra notes<textarea name="termsNotes" rows="3"></textarea></label></section>
+</form></aside><article><div class="toolbar"><span>Live quotation preview</span><strong id="totalLabel"></strong></div><div id="preview" class="quotation"></div></article></main><script>
+const f=document.querySelector('#f'),p=document.querySelector('#preview');
+const v=n=>f.elements[n]?.value?.trim()||'';const c=n=>!!f.elements[n]?.checked;
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const money=n=>`${(Math.round((Number(n)||0)*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})} EGP`;
+const day=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)?new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+const scope=['Cutting & story assembly','Color correction','Cinematic color grading','Audio cleanup & mix','Background music','Titles & lower thirds','Motion graphics','Subtitles','Voice-over sync','Photo retouching'];
+const extraList=[['Extra revision round','Per film, per round'],['Rush delivery','Delivery ahead of the standard schedule'],['Extra version / aspect ratio','Re-framing an existing film (vertical, square, horizontal)'],['Extra reel / cutdown','Short edit from the same footage'],['Subtitles / translation','Per language'],['Advanced motion graphics','Animated titles, infographics, logo animation'],['Premium licensed music','Per track'],['Voice-over','Talent and recording'],['Project files & source handover','Editing project and organised media']];
+const scopeDefault=[0,1,3,4];
+document.querySelector('#scope').innerHTML=scope.map((s,i)=>`<label class="check"><input type="checkbox" name="scope${i}" ${scopeDefault.includes(i)?'checked':''}> ${esc(s)}</label>`).join('');
+const select=(name,list,value)=>`<select name="${name}">${list.map(o=>`<option ${o===value?'selected':''}>${o}</option>`).join('')}</select>`;
+const numbers=prefix=>[...f.querySelectorAll(`[data-${prefix}]`)].map(card=>Number(card.dataset[prefix]));
+function changed(){f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}));}
+function addFilm(n){
+  const card=document.createElement('div');card.className='option';card.dataset.film=n;
+  card.innerHTML=`<label>Film title<input name="film${n}Title" placeholder="e.g. Main highlight film"></label><label>Type${select(`film${n}Type`,['Main film','Highlight','Teaser','Reel','Interview cut','Full recording','Other'])}</label><label>Format${select(`film${n}Ratio`,['Horizontal 16:9','Vertical 9:16','Square 1:1','Portrait 4:5'])}</label><label>Duration<input name="film${n}Duration" placeholder="e.g. Up to 1 min"></label><label>Resolution${select(`film${n}Quality`,['4K','Full HD'],'Full HD')}</label><label>Delivery date<input name="film${n}Date" type="date"></label><label>Or delivery within<input name="film${n}Within" placeholder="e.g. 3 working days"></label><label>Revision rounds<input name="film${n}Revisions" type="number" min="0" step="1" value="2"></label><label data-film-price>Price before VAT (EGP)<input name="film${n}Price" type="number" min="0" step="0.01"></label><label>Notes<textarea name="film${n}Notes" rows="2"></textarea></label><div class="row-actions"><button type="button" data-copy>Duplicate</button><button type="button" data-remove>Remove</button></div>`;
+  card.querySelector('[data-remove]').onclick=()=>{card.remove();changed();};
+  card.querySelector('[data-copy]').onclick=()=>{const next=Math.max(0,...numbers('film'))+1;addFilm(next);['Title','Type','Ratio','Duration','Quality','Date','Within','Revisions','Price','Notes'].forEach(k=>f.elements[`film${next}${k}`].value=f.elements[`film${n}${k}`].value);changed();};
+  document.querySelector('#films').append(card);
+}
+function addExtra(n){
+  const preset=extraList[n-1];
+  const card=document.createElement('div');card.className='option';card.dataset.extra=n;
+  card.innerHTML=`<label class="check"><input type="checkbox" name="ex${n}On" ${preset?'':'checked'}> ${preset?esc(preset[0]):'Custom extra'}</label><div data-body>${preset?'':`<label>Extra name<input name="ex${n}Name"></label>`}<label>Details<input name="ex${n}Details" value="${preset?esc(preset[1]):''}"></label><label>Price (EGP)<input name="ex${n}Price" type="number" min="0" step="0.01"></label>${preset?'':'<div class="row-actions"><button type="button" data-remove>Remove</button></div>'}</div>`;
+  card.querySelector('[data-remove]')?.addEventListener('click',()=>{card.remove();changed();});
+  document.querySelector('#extras').append(card);
+}
+addFilm(1);extraList.forEach((_,i)=>addExtra(i+1));
+document.querySelector('#addFilm').onclick=()=>{addFilm(Math.max(0,...numbers('film'))+1);changed();};
+document.querySelector('#addExtra').onclick=()=>{addExtra(Math.max(extraList.length,...numbers('extra'))+1);changed();};
+// Recreate the added cards before a saved quotation fills them in.
+window.quotationPrepareRestore=fields=>{
+  const wanted=pattern=>[...new Set(fields.map(x=>Number(String(x.name||'').match(pattern)?.[1])).filter(Boolean))].sort((a,b)=>a-b);
+  const films=wanted(/^film(\d+)Title$/);
+  if(films.length){document.querySelector('#films').replaceChildren();films.forEach(addFilm);}
+  wanted(/^ex(\d+)On$/).forEach(n=>{if(!f.elements[`ex${n}On`])addExtra(n);});
+};
+function render(){
+  const mode=v('priceMode');
+  document.querySelector('#packagePriceBox').hidden=mode!=='package';
+  document.querySelector('#vatBox').hidden=mode==='custom';
+  document.querySelector('#customBox').hidden=mode!=='custom';
+  document.querySelector('#extrasBox').hidden=!c('extrasOn');
+  f.querySelectorAll('[data-film-price]').forEach(l=>l.hidden=mode!=='film');
+  f.querySelectorAll('[data-extra]').forEach(card=>card.querySelector('[data-body]').hidden=!c(`ex${card.dataset.extra}On`));
+  const films=numbers('film').map((n,i)=>({title:v(`film${n}Title`)||`Film ${i+1}`,type:v(`film${n}Type`),ratio:v(`film${n}Ratio`),duration:v(`film${n}Duration`),quality:v(`film${n}Quality`),delivery:day(v(`film${n}Date`))||v(`film${n}Within`)||'To be confirmed',revisions:v(`film${n}Revisions`)||'0',price:Math.max(0,Number(v(`film${n}Price`))||0),notes:v(`film${n}Notes`)}));
+  const included=scope.filter((_,i)=>c(`scope${i}`));
+  const meta=[['Client',v('client')||'To be confirmed'],['Project',v('projectName')||'To be confirmed'],['Date',day(v('date'))||'To be confirmed']];
+  const source=[['Footage',v('footage')],['Size / duration',v('footageSize')],['Delivered by',v('footageVia')],['Handover date',day(v('footageDate'))]].filter(x=>x[1]);
+  let html=`<div class="top"><img src="assets/silent-shutter-logo.png" alt="Silent Shutter Studios"><div><h1>Quotation</h1><p>Editing Only</p></div></div><div class="meta">${meta.map(([a,b])=>`<span><b>${a}:</b>${esc(b)}</span>`).join('')}</div>`;
+  html+=`<section class="q-section"><h2>Editing scope</h2><table class="table"><tbody>${source.map(([a,b])=>`<tr><td style="width:28%">${a}</td><td>${esc(b).replaceAll('\n','<br>')}</td></tr>`).join('')}<tr><td style="width:28%">Included in the edit</td><td>${esc(included.join(' · '))||'—'}</td></tr></tbody></table>${v('styleNotes')?`<div class="notes">${esc(v('styleNotes'))}</div>`:''}</section>`;
+  if(films.length)html+=`<section class="q-section"><h2>Films &amp; delivery schedule</h2><table class="table"><thead><tr><th>Film</th><th>Format</th><th>Duration</th><th>Delivery</th><th>Revisions</th></tr></thead><tbody>${films.map(x=>`<tr><td>${esc(x.title)}<br><span style="font-weight:400">${esc(x.type)}${x.notes?' — '+esc(x.notes):''}</span></td><td>${esc(x.ratio)}<br>${esc(x.quality)}</td><td>${esc(x.duration)||'—'}</td><td>${esc(x.delivery)}</td><td>${esc(x.revisions)}</td></tr>`).join('')}</tbody></table></section>`;
+  let total='';
+  if(mode!=='custom'){
+    const sub=mode==='film'?films.reduce((a,x)=>a+x.price,0):Math.max(0,Number(v('packagePrice'))||0),tax=c('vat')?Math.round(sub*14)/100:0;
+    total=`Editing total: ${money(sub+tax)}`;
+    if(c('uiShowPackagePrice'))html+=`<section class="q-section"><h2>Package price</h2><div class="summary">${mode==='film'?films.map(x=>`${esc(x.title)}: <b>${money(x.price)}</b><br>`).join(''):''}${tax?`Subtotal: <b>${money(sub)}</b><br>VAT (14%): <b>${money(tax)}</b><br>`:''}<span class="grand">Total: ${money(sub+tax)}</span><small>Optional extras / add-ons are not included in this total and are priced separately.</small></div></section>`;
+  }
+  if(c('extrasOn')){
+    const rows=numbers('extra').filter(n=>c(`ex${n}On`)).map(n=>`<tr><td>${esc(extraList[n-1]?.[0]||v(`ex${n}Name`)||'Extra')}</td><td>${esc(v(`ex${n}Details`))||'—'}</td><td>${v(`ex${n}Price`)?money(v(`ex${n}Price`)):'On request'}</td></tr>`).join('');
+    if(rows)html+=`<section class="q-section"><h2>Extras &amp; add-ons</h2><table class="table"><thead><tr><th>Optional extra</th><th>Details</th><th>Price</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+  }
+  const lines=n=>v(n).split('\n').map(x=>x.trim()).filter(Boolean);
+  if(c('termsOn'))html+=`<section class="q-section"><h2>Terms &amp; conditions</h2><ol class="terms">${lines('termsText').map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${v('termsNotes')?`<div class="notes">${esc(v('termsNotes'))}</div>`:''}</section>`;
+  if(c('uiShowPaymentTerms')&&lines('paymentText').length)html+=`<section class="q-section"><h2>Payment terms</h2><ul class="terms">${lines('paymentText').map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`;
+  p.innerHTML=html+'<div class="footer">Silentshutter.net · 01028700050 · 01225869241 · info@silentshutter.net</div>';
+  document.querySelector('#totalLabel').textContent=total;
+  window.moduleEnhance?.();
+}
+window.render=render;
+f.addEventListener('input',render);f.addEventListener('change',render);
+f.addEventListener('submit',e=>e.preventDefault());
+document.querySelector('#print').onclick=()=>window.print();
+render();
+<\/script></body></html></script>
   <script type="text/plain" id="src-construction"><!doctype html><html lang="en" data-builder="construction"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Construction & Time-Lapse Quotation</title><style>
 :root{--o:#ff8840;--i:#201c19;--m:#6e6761;--p:#fffdf9;--l:#e9e1d9}*{box-sizing:border-box}body{margin:0;background:#efeae4;color:var(--i);font:13px Arial}header{height:70px;padding:0 5vw;background:#171411;color:#fff;display:flex;align-items:center;justify-content:space-between}button{background:var(--o);border:0;padding:11px 18px;font-weight:bold}.layout,main{display:grid;grid-template-columns:390px 1fr;min-height:calc(100vh - 70px)}aside{padding:30px 36px;background:#fbf9f6;border-right:1px solid var(--l);overflow:auto}.intro{padding-bottom:22px;border-bottom:6px solid var(--o)}.intro small{color:var(--o);letter-spacing:.16em;font-weight:bold}.intro h1{font-size:30px;line-height:1.08;margin:10px 0}.intro p{color:var(--m)}section{padding:22px 0;border-bottom:1px solid var(--l)}h2{font-size:15px;color:var(--o);text-transform:uppercase;margin:0 0 15px}label{display:block;font-size:12px;font-weight:bold;margin:12px 0}input,select,textarea{width:100%;display:block;margin-top:5px;padding:9px;border:1px solid #d7d0c8;border-radius:3px;background:#fff;font:13px Arial}.check{display:flex;gap:8px;align-items:center;font-weight:normal}.check input{width:auto;margin:0}.conditional{border-left:2px solid var(--o);padding-left:10px}.option{border:1px solid var(--l);padding:12px;margin:10px 0;background:#fff}.option p{color:var(--m);font-size:11px}.toolbar{max-width:794px;margin:30px auto 10px;color:var(--m);font-size:12px}.quotation{max-width:794px;min-height:1123px;margin:auto;padding:58px 62px;background:var(--p);box-shadow:0 8px 35px #473b311a}.top{display:flex;justify-content:space-between;border-bottom:7px solid var(--o);padding-bottom:22px}.top h1{font-size:38px;margin:0;text-align:right}.top p{text-align:right;color:var(--o);font-weight:bold}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0;color:var(--m);font-size:11px}.meta b{color:var(--i);margin-right:5px}.q-section{margin:25px 0}.q-section h2{font-size:15px}.table{width:100%;border-collapse:collapse;font-size:10.5px}.table th{background:#211c18;color:#fff;text-align:left;padding:8px}.table td{padding:8px;border-bottom:1px solid var(--l);vertical-align:top;line-height:1.45}.table td:first-child{width:28%;font-weight:bold}.summary{background:#f7efe8;border-left:4px solid var(--o);padding:13px;font-size:12px}.notes{background:#faf7f3;padding:12px;font-size:11px;line-height:1.5}.terms{font-size:10px;line-height:1.5;padding-left:17px}.footer{border-top:1px solid var(--l);padding-top:12px;margin-top:30px;color:var(--m);font-size:9px}@media(max-width:850px){main{grid-template-columns:1fr}aside{border:0}.quotation{padding:35px 24px}}@media print{header,aside,.toolbar{display:none}main{display:block}.quotation{box-shadow:none;max-width:none;padding:15mm 16mm}}
 
@@ -1858,6 +1952,7 @@ setup();f.addEventListener('input',render);f.addEventListener('change',render);d
       [...host.querySelectorAll(g.card)].forEach(card=>{if(!entry.ids.includes(serial(card)))card.querySelector(g.remove)?.click();});
     }
     if(win.quotationUpgradeRestore) win.quotationUpgradeRestore(data.dates||[]);
+    win.quotationPrepareRestore?.(data.fields||[]);
     for(const field of data.fields||[]) {
       const els=field.name?[...form.querySelectorAll('[name]')].filter(el=>el.name===field.name):[doc.getElementById(field.id)].filter(Boolean);
       const el=field.type==='radio'?els.find(el=>el.value===field.value):els[0];
@@ -2438,7 +2533,7 @@ setup();f.addEventListener('input',render);f.addEventListener('change',render);d
   }
 
   function setupQuotationStudio(){
-    const titles={events:'Events',interviews:'Interviews & Podcasts',commercial:'Commercial & Documentaries',construction:'Construction & Time-Lapse'};
+    const titles={events:'Events',interviews:'Interviews & Podcasts',commercial:'Commercial & Documentaries',construction:'Construction & Time-Lapse',editing:'Editing Only'};
     const valid=Object.keys(titles),stored=saved.studio||{};
     let rows=Array.isArray(stored.instances)?stored.instances.filter(row=>row&&/^[a-zA-Z0-9_-]+$/.test(row.id)&&valid.includes(row.type)).map(row=>({id:row.id,type:row.type})):[];
     if(!rows.length){const kinds=(stored.order||valid).filter(k=>valid.includes(k)&&(stored.included||[saved.activeBuilder||'events']).includes(k));rows=(kinds.length?kinds:['events']).map(kind=>({id:kind,type:kind}));}
@@ -2504,7 +2599,7 @@ setup();f.addEventListener('input',render);f.addEventListener('change',render);d
         const clientName=source.querySelector('form [name="eventName"]')?.value.trim();
         const metadata=clone.querySelector('.q-meta,.meta');
         if(clientName&&metadata){const item=target.createElement('span'),caption=target.createElement('strong');caption.textContent='Client / Event: ';item.append(caption,target.createTextNode(clientName));metadata.prepend(item);}
-        const heading=target.createElement('h2');heading.dataset.serviceHeading='1';heading.className='service-continuation-heading';heading.textContent={events:'Events',interviews:'Interviews',commercial:'Commercial & Documentaries',construction:'Construction & Time-Lapse'}[kind];
+        const heading=target.createElement('h2');heading.dataset.serviceHeading='1';heading.className='service-continuation-heading';heading.textContent={events:'Events',interviews:'Interviews',commercial:'Commercial & Documentaries',construction:'Construction & Time-Lapse',editing:'Editing Only'}[kind];
         if(index===0&&banner){banner.querySelectorAll('p').forEach(el=>el.remove());banner.after(heading);}else if(banner)banner.replaceWith(heading);else clone.prepend(heading);
         shadow.append(clone);
         const printStyle=target.createElement('style');printStyle.textContent=':host{display:block}.service-continuation-heading{font-size:26px!important;line-height:1.3;font-weight:700!important;font-family:Arial,sans-serif!important;text-transform:none!important;text-align:left!important;color:#b4521d;margin:20px 0 18px!important;padding:0 0 10px;border-bottom:2px solid #ff8840}.quotation{box-sizing:border-box;margin:0 auto!important} @media print{.quotation{width:100%!important;max-width:none!important;min-height:0!important;box-shadow:none!important;padding:0!important}tr{break-inside:avoid}img{max-width:100%}}';shadow.append(printStyle);host.append(service);
@@ -2844,12 +2939,97 @@ setup();f.addEventListener('input',render);f.addEventListener('change',render);d
     enhance();
   }
 
+  // ---------------------------------------------------------------------------
+  // Custom packages: any number of packages in every builder, with one total.
+  // The built-in cards keep their field names (old saved quotes still open);
+  // "+ Add new custom package" creates further cards with the same naming.
+  // Optional extras / add-ons are never part of this total.
+  // ---------------------------------------------------------------------------
+  function installCustomPackages(frame,kind){
+    const doc=frame.contentDocument,win=frame.contentWindow,form=doc.querySelector('form');
+    const cfg={
+      events:{host:'#service-custom-packages',pre:'servicePackage',on:'Enabled',name:'Name',desc:'Description',price:'Price',vat:'Vat',active:()=>form.elements.servicePricingMode?.value==='custom'},
+      interviews:{host:'#iCustomPackageRows',pre:'iPackage',on:'Enabled',name:'Name',desc:'Description',price:'Price',vat:'Vat',notes:'Notes',active:()=>form.elements.iPricingMode?.value==='custom'},
+      commercial:{host:'#packageInputs',pre:'p',on:'on',name:'name',desc:'desc',price:'total',vat:'vat',general:'packageNotes',active:()=>!!form.elements.packagesEnabled?.checked},
+      construction:{host:'#packages',pre:'pkg',on:'On',name:'Name',desc:'Desc',price:'Total',vat:'Vat',general:'packageNotes',active:()=>!!form.elements.packagesOn?.checked},
+      editing:{host:'#editingPackages',pre:'pkg',on:'On',name:'Name',desc:'Desc',price:'Total',vat:'Vat',general:'packageNotes',active:()=>form.elements.priceMode?.value==='custom'}
+    }[kind];
+    const host=cfg&&doc.querySelector(cfg.host);
+    if(!host)return;
+    const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+    const lines=s=>esc(s).replaceAll('\n','<br>');
+    const money=n=>`${(Math.round((Number(n)||0)*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})} EGP`;
+    const field=(n,key)=>form.elements[cfg.pre+n+cfg[key]];
+    const pattern=new RegExp('^'+cfg.pre+'(\\d+)'+cfg.on+'$');
+    const numbers=()=>[...form.querySelectorAll('input[type=checkbox]')].map(el=>Number(el.name.match(pattern)?.[1])).filter(Boolean).sort((a,b)=>a-b);
+    const style=doc.createElement('style');style.id='custom-packages-style';
+    style.textContent=`
+      .controls .pkg-added{border:1px solid #e9e1d9;background:#fffdf9;padding:12px;margin:10px 0;border-radius:4px}
+      .controls .pkg-remove{background:none!important;border:1px solid #d7d0c8!important;color:#a64b18!important;padding:6px 10px!important;border-radius:3px;font-size:11px;cursor:pointer;width:auto}
+      .controls .pkg-add{display:block;width:100%;background:#ff8840;color:#1d1713;border:0;padding:11px;border-radius:3px;font-weight:700;cursor:pointer;margin:10px 0 6px}
+      .controls .pkg-live-total{font-size:12px;font-weight:700;margin:0 0 8px}
+      .pkg-item{margin:8px 0;padding:12px 15px;background:#faf7f3;border-left:4px solid #ff8840;font-size:11px;line-height:1.55;break-inside:avoid}
+      .pkg-item b.pkg-name{font-size:13px;display:block}.pkg-item p{margin:5px 0}
+      .pkg-total{margin:12px 0;padding:12px 15px;background:#f7efe8;border:2px solid #ff8840;font-size:12px;line-height:1.7;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      .pkg-total .grand{font-size:15px;font-weight:700;display:block}.pkg-total small{display:block;color:#6e6761}
+    `;
+    doc.head.append(style);
+    const box=doc.createElement('div');
+    box.innerHTML='<button type="button" class="pkg-add">+ Add new custom package</button><p class="pkg-live-total"></p>';
+    host.after(box);
+    const button=box.querySelector('.pkg-add'),live=box.querySelector('.pkg-live-total');
+    function addCard(n){
+      const nm=key=>cfg.pre+n+cfg[key];
+      const card=doc.createElement('div');card.className='option pkg-added';
+      card.innerHTML=`<label class="checkline"><input type="checkbox" name="${nm('on')}" checked> Include Package ${n}</label><label>Package name<input name="${nm('name')}"></label><label>Description &amp; scope<textarea name="${nm('desc')}" rows="3"></textarea></label><label>Price before VAT (EGP)<input name="${nm('price')}" type="number" min="0" step="0.01"></label><label class="checkline"><input type="checkbox" name="${nm('vat')}"> Include VAT (14%)</label>${cfg.notes?`<label>Package notes<textarea name="${nm('notes')}" rows="2"></textarea></label>`:''}<button type="button" class="pkg-remove">Remove package</button>`;
+      card.querySelector('.pkg-remove').onclick=()=>{card.remove();refresh();};
+      host.append(card);
+    }
+    function refresh(){form.dispatchEvent(new win.Event('input',{bubbles:true}));form.dispatchEvent(new win.Event('change',{bubbles:true}));}
+    button.onclick=()=>{const n=Math.max(0,...numbers())+1;addCard(n);refresh();field(n,'name').focus();};
+    const earlier=win.quotationPrepareRestore;
+    win.quotationPrepareRestore=fields=>{
+      earlier?.(fields);
+      const wanted=fields.map(f=>Number(String(f.name||'').match(pattern)?.[1])).filter(Boolean);
+      wanted.sort((a,b)=>a-b).forEach(n=>{if(!field(n,'on'))addCard(n);});
+    };
+    const chosen=()=>numbers().filter(n=>field(n,'on').checked).map(n=>{
+      const price=Math.max(0,Number(field(n,'price')?.value)||0);
+      return {name:field(n,'name')?.value.trim()||'',label:`Package ${n}`,desc:field(n,'desc')?.value.trim()||'',notes:cfg.notes?field(n,'notes')?.value.trim()||'':'',price,tax:field(n,'vat')?.checked?Math.round(price*14)/100:0};
+    }).filter(p=>p.name||p.desc||p.price);
+    const previous=win.moduleEnhance;
+    function enhance(){
+      previous?.();
+      const active=cfg.active(),list=chosen(),sub=list.reduce((a,p)=>a+p.price,0),tax=list.reduce((a,p)=>a+p.tax,0);
+      box.hidden=!active;
+      live.textContent=list.length?`${list.length} package(s) — total: ${money(sub+tax)}${tax?' including VAT':''}`:'';
+      const preview=doc.querySelector('#quotationPreview,#preview');if(!preview)return;
+      preview.querySelectorAll('[data-custom-packages]').forEach(n=>n.remove());
+      if(!active)return;
+      preview.querySelectorAll('.q-section').forEach(s=>{if(/^Custom packages$/i.test(s.querySelector('h2')?.textContent.trim()||''))s.remove();});
+      const section=doc.createElement('section');section.className='q-section';section.dataset.customPackages='1';
+      const general=cfg.general?form.elements[cfg.general]?.value.trim():'';
+      section.innerHTML='<h2>Custom packages</h2>'+(list.length?list.map(p=>`<div class="pkg-item"><b class="pkg-name">${esc(p.name||p.label)}</b>${p.desc?`<p>${lines(p.desc)}</p>`:''}<p>Price: <b>${money(p.price)}</b>${p.tax?` · VAT (14%): ${money(p.tax)} · Total: <b>${money(p.price+p.tax)}</b>`:''}</p>${p.notes?`<p>${lines(p.notes)}</p>`:''}</div>`).join('')+`<div class="pkg-total">${tax?`Packages subtotal: <b>${money(sub)}</b><br>VAT (14%): <b>${money(tax)}</b><br>`:''}<span class="grand">Total: ${money(sub+tax)}</span><small>Optional extras / add-ons are not included in this total and are priced separately.</small></div>`:'<div class="notes">Add one or more custom packages.</div>')+(general?`<div class="notes">${lines(general)}</div>`:'');
+      if(form.elements.uiShowPackagePrice&&!form.elements.uiShowPackagePrice.checked)section.setAttribute('data-quotation-hidden','price');
+      const anchor=[...preview.querySelectorAll('.q-section')].find(s=>/^(Extras|Transportation|Terms|Master terms|Payment terms|Service schedule)/i.test(s.querySelector('h2')?.textContent.trim()||''))||preview.querySelector('footer,.footer,.q-footer');
+      if(anchor)anchor.before(section);else preview.append(section);
+      const total=doc.querySelector('#totalLabel');if(total)total.textContent=`Custom packages total: ${money(sub+tax)}`;
+      const note=doc.getElementById('service-mode-note');if(note)note.textContent='All packages below are added into one total. Extras stay priced separately.';
+    }
+    win.moduleEnhance=enhance;form.addEventListener('input',enhance);form.addEventListener('change',enhance);
+    enhance();
+  }
+
   async function initialize(frame) {
     const doc=frame.contentDocument;
     if(!doc?.querySelector('form')||doc.readyState!=='complete')return;
     if(frame.dataset.upgradeReady||frame.dataset.upgradeInitializing)return;
     frame.dataset.upgradeInitializing='1';
     const kind=doc.documentElement.dataset.builder||frame.closest('.app-pane').dataset.kind||frame.closest('.app-pane').dataset.pane;
+    const key=frame.closest('.app-pane').dataset.pane;
+    const finish=()=>{if(saved.frames[key])restore(frame,saved.frames[key]);frame.dataset.upgradeReady='1';window.quotationStudioReady?.(frame);};
+    // The Editing Only builder is self-contained; it only needs the shared packages.
+    if(kind==='editing'){styleSidebar(doc);installCustomPackages(frame,kind);finish();return;}
     if(kind==='interviews')injectInterviewsUpgrades(frame);
     styleSidebar(doc);
     enhanceEntryWorkflow(frame,kind);
@@ -2866,11 +3046,9 @@ setup();f.addEventListener('input',render);f.addEventListener('change',render);d
     installCancellationPolicy(frame);
     if(kind==='construction')await installConstructionInterviews(frame);
     installExtraPricePresentation(frame);
+    installCustomPackages(frame,kind);
     installServiceDates(frame,kind);
-    const key=frame.closest('.app-pane').dataset.pane;
-    if(saved.frames[key])restore(frame,saved.frames[key]);
-    frame.dataset.upgradeReady='1';
-    window.quotationStudioReady?.(frame);
+    finish();
   }
   function attach() {
     document.querySelectorAll('iframe.app-frame').forEach(frame=>{
@@ -2882,7 +3060,7 @@ setup();f.addEventListener('input',render);f.addEventListener('change',render);d
   attach();
   // Restore each previously used builder, including currently hidden ones.
   for(const key of Object.keys(saved.frames||{})) {
-    const kind=key.split('--').pop();if(!['events','interviews','commercial','construction'].includes(kind))continue;
+    const kind=key.split('--').pop();if(!['events','interviews','commercial','construction','editing'].includes(kind))continue;
     let pane=[...document.querySelectorAll('.app-pane')].find(p=>p.dataset.pane===key);
     if(!pane){pane=document.createElement('div');pane.className='app-pane';pane.dataset.pane=key;document.querySelector('.stage').append(pane);}
     pane.dataset.kind=kind;if(pane.querySelector('iframe'))continue;

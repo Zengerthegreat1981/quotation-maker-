@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silent Shutter | Quotations Log</title>
+<style>
+:root{--o:#ff8840;--ink:#201c19;--line:#e0d7ce;--bg:#efeae4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px "DM Sans",system-ui,-apple-system,Arial,sans-serif}
+header{background:#171411;color:#fff;height:56px;display:flex;align-items:center;gap:16px;padding:0 clamp(14px,4vw,40px)}
+header strong{font-size:16px}header a.btn{margin-left:auto}
+.btn{background:var(--o);color:#1d1713;border:0;border-radius:3px;padding:9px 16px;font:700 13px inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;border:1px solid var(--line);font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:22px clamp(14px,4vw,40px) 60px}
+.filters{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select{padding:9px 11px;border:1px solid #d7d0c8;border-radius:3px;font:inherit;background:#fff}
+#q{flex:1;min-width:240px;font-size:15px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;cursor:pointer;font:600 12px inherit}
+.chip.on{background:var(--o);border-color:var(--o)}
+label.s{font-size:11px;font-weight:700;color:#6b625b;text-transform:uppercase;letter-spacing:.05em}
+.count{margin:16px 2px 8px;color:#6b625b;font-size:13px}
+.group{margin:18px 0 6px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#b95d27}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;margin-bottom:8px}
+.card h3{margin:0 0 4px;font-size:15px}.meta{color:#6b625b;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.tag{background:#201c19;color:#fff;border-radius:3px;padding:2px 7px;font-size:11px;font-weight:600;margin-right:4px}
+.acts{display:flex;gap:6px}.acts .btn{padding:7px 12px}
+.del{color:#b3261e}.empty{text-align:center;color:#6b625b;padding:50px 0}
+mark{background:#ffe2cc}
+</style></head><body>
+<header><strong>Silent Shutter · Quotations Log</strong><a class="btn" href="/">+ New quotation</a></header>
+<main>
+<section class="filters">
+  <div class="row"><input id="q" type="search" placeholder="Search anything: client, event name, location, notes, price, date…" autofocus></div>
+  <div class="row"><label class="s">Category</label><span id="types"></span></div>
+  <div class="row">
+    <label class="s">Client</label><select id="client"><option value="">All clients</option></select>
+    <label class="s">Date by</label><select id="basis"><option value="updated">Last edited</option><option value="created">Created</option><option value="event">Event / project date</option></select>
+    <input id="from" type="date"><span>→</span><input id="to" type="date">
+    <button class="chip" data-r="month">This month</button><button class="chip" data-r="last">Last month</button><button class="chip" data-r="year">This year</button><button class="chip" data-r="all">Any time</button>
+  </div>
+  <div class="row"><label class="s">Sort</label><select id="sort"><option value="updated">Last edited</option><option value="created">Newest created</option><option value="event">Event date</option><option value="title">Name A–Z</option><option value="client">Client A–Z</option></select>
+    <label class="s">Group by</label><select id="group"><option value="">None</option><option value="client">Client</option><option value="type">Category</option><option value="month">Month</option></select></div>
+</section>
+<div class="count" id="count"></div><div id="list"></div>
+</main>
+<script>
+const NAMES={events:'Events',interviews:'Interviews & Podcasts',commercial:'Commercial & Docs',construction:'Construction',editing:'Editing Only'};
+const $=id=>document.getElementById(id);let type='';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('types').innerHTML=[['','All'],...Object.entries(NAMES)].map(([k,v])=>`<button class="chip${k===''?' on':''}" data-t="${k}">${v}</button>`).join(' ');
+$('types').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;type=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));load()};
+const iso=d=>d.toLocaleDateString('en-CA');
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const n=new Date(),r=b.dataset.r;let f='',t='';
+ if(r==='month'){f=iso(new Date(n.getFullYear(),n.getMonth(),1));t=iso(new Date(n.getFullYear(),n.getMonth()+1,0))}
+ if(r==='last'){f=iso(new Date(n.getFullYear(),n.getMonth()-1,1));t=iso(new Date(n.getFullYear(),n.getMonth(),0))}
+ if(r==='year'){f=n.getFullYear()+'-01-01';t=n.getFullYear()+'-12-31'}
+ $('from').value=f;$('to').value=t;load()});
+let timer;$('q').oninput=()=>{clearTimeout(timer);timer=setTimeout(load,200)};
+['client','basis','from','to','sort','group'].forEach(i=>$(i).onchange=load);
+async function clients(){const c=await (await fetch('/api/clients')).json(),cur=$('client').value;
+ $('client').innerHTML='<option value="">All clients</option>'+c.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('')}
+function hi(s){const w=$('q').value.trim().split(/\s+/).filter(Boolean);let o=esc(s);w.forEach(x=>{o=o.replace(new RegExp('('+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return o}
+function card(r){return `<div class="card"><div><h3>${hi(r.title)}</h3><div class="meta">
+ <span>${r.types.map(t=>`<span class="tag">${NAMES[t]||t}</span>`).join('')}</span>
+ ${r.client?`<span>Client: <b>${hi(r.client)}</b></span>`:''}${r.event_date?`<span>Event date: ${r.event_date}</span>`:''}${r.total?`<span>${esc(r.total)}</span>`:''}
+ <span>Edited ${r.updated.replace('T',' ').slice(0,16)}</span><span>Created ${r.created.slice(0,10)}</span></div></div>
+ <div class="acts"><a class="btn" href="/?q=${r.id}">Open / Edit</a><button class="btn ghost del" data-d="${r.id}">Delete</button></div></div>`}
+async function load(){const p=new URLSearchParams({q:$('q').value,type,client:$('client').value,basis:$('basis').value,from:$('from').value,to:$('to').value,sort:$('sort').value});
+ const rows=await (await fetch('/api/quotes?'+p)).json();$('count').textContent=rows.length+' quotation'+(rows.length===1?'':'s');
+ if(!rows.length){$('list').innerHTML='<div class="empty">Nothing found.</div>';return}
+ const g=$('group').value;if(!g){$('list').innerHTML=rows.map(card).join('');return}
+ const key=r=>g==='client'?[r.client||'(No client)']:g==='type'?(r.types.length?r.types.map(t=>NAMES[t]||t):['(None)']):[(r.event_date||r.created).slice(0,7)];
+ const m=new Map();rows.forEach(r=>key(r).forEach(k=>{if(!m.has(k))m.set(k,[]);m.get(k).push(r)}));
+ $('list').innerHTML=[...m].map(([k,v])=>`<div class="group">${esc(k)} · ${v.length}</div>`+v.map(card).join('')).join('')}
+$('list').onclick=async e=>{const b=e.target.closest('[data-d]');if(!b||!confirm('Delete this quotation permanently?'))return;
+ await fetch('/api/quotes/'+b.dataset.d,{method:'DELETE'});clients();load()};
+clients();load();
+</script></body></html>
