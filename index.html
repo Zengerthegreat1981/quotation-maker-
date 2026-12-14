@@ -2542,6 +2542,9 @@ setup();f.addEventListener('input',render);f.addEventListener('change',render);d
     const paneKey=row=>row.id===row.type?row.id:`${row.id}--${row.type}`;
     const stage=document.querySelector('.stage'),topbar=document.querySelector('.topbar');
     const root=document.createElement('main');root.id='quotationStudio';root.innerHTML='<div class="studio-editor-column"><section class="studio-manager"><h1>Build your quotation</h1><p>Select services, edit each one, then set their PDF order.</p><div id="studioServices"></div><button type="button" id="addStudioService">+ Add New One</button><div id="studioEditorLabel"></div></section><div id="studioEditorMount"></div></div><section class="studio-preview-column"><div class="studio-preview-toolbar"><strong>Combined live PDF preview</strong><span id="studioPreviewStatus"></span></div><iframe id="combinedPreview" title="Combined quotation preview"></iframe></section>';
+    // Moving the stage reloads its iframes. If one was already set up (slow downloads let it
+    // finish before this script arrives), clear its flags so it is set up again after the reload.
+    stage.querySelectorAll('iframe.app-frame').forEach(frame=>{delete frame.dataset.upgradeReady;delete frame.dataset.upgradeInitializing;delete frame.dataset.studioAttached;});
     stage.before(root);root.querySelector('#studioEditorMount').append(stage);
     [...topbar.children].forEach(el=>{if(!el.querySelector('#saveQuotationBtn'))el.hidden=true;});
     const heading=document.createElement('strong');heading.id='studioHeading';heading.textContent='Silent Shutter · Quotation Builder';topbar.prepend(heading);
@@ -3096,7 +3099,7 @@ setup();f.addEventListener('input',render);f.addEventListener('change',render);d
     const sv=document.getElementById('saveQuotationBtn');sv.textContent='Save';
     const mk=(t,fn)=>{const b=document.createElement('button');b.type='button';b.className='studio-action';b.textContent=t;b.onclick=fn;return b;};
     const copy=mk('Save as new copy',e=>persist(true,e.currentTarget));
-    const log=mk('Quotations log',()=>{location.href='/log';});
+    const log=mk('Open quotation',()=>{location.href='/log';});
     const nw=mk('+ New',()=>{location.href='/';});
     actions.prepend(log,nw);sv.after(copy);
     const box=document.createElement('div');box.style.cssText='margin:0 0 14px';
